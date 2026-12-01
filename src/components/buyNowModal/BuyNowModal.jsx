@@ -21,7 +21,7 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction }) => {
             <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="w-full rounded-xl border border-transparent bg-pink-600 px-4 py-3 text-center text-gray-100 hover:border-pink-500 hover:bg-pink-100 hover:text-pink-700"
+                className="btn-gold w-full"
             >
                 Buy now
             </button>
@@ -33,7 +33,7 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction }) => {
                     if (event.target === event.currentTarget) setOpen(false);
                 }}
                 aria-label="Enter delivery details"
-                className="w-[calc(100%-2rem)] max-w-lg rounded-xl bg-pink-50 p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
+                className="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-smoke bg-coal p-6 text-ivory shadow-xl backdrop:bg-black/70"
             >
                 <div className="mb-3">
                     <label className="sr-only" htmlFor="checkout-name">Name</label>
@@ -49,7 +49,7 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction }) => {
                             })
                         }}
                         placeholder="Enter your name"
-                        className='bg-pink-50 border border-pink-200 px-2 py-2 w-full rounded-md outline-none text-pink-600 placeholder-pink-300'
+                        className="field"
                     />
                 </div>
                 <div className="mb-3">
@@ -65,8 +65,8 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction }) => {
                                 address: e.target.value
                             })
                         }}
-                        placeholder='Enter your address'
-                        className='bg-pink-50 border border-pink-200 px-2 py-2 w-full rounded-md outline-none text-pink-600 placeholder-pink-300'
+                        placeholder="Enter your address"
+                        className="field"
                     />
                 </div>
                 <div className="mb-3">
@@ -82,8 +82,8 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction }) => {
                                 pincode: e.target.value
                             })
                         }}
-                        placeholder='Enter your pincode'
-                        className='bg-pink-50 border border-pink-200 px-2 py-2 w-full rounded-md outline-none text-pink-600 text-pink-600 placeholder-pink-300'
+                        placeholder="Enter your pincode"
+                        className="field"
                     />
                 </div>
                 <div className="mb-3">
@@ -99,15 +99,15 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction }) => {
                                 mobileNumber: e.target.value
                             })
                         }}
-                        placeholder='Enter your mobileNumber'
-                        className='bg-pink-50 border border-pink-200 px-2 py-2 w-full rounded-md outline-none text-pink-600 placeholder-pink-300'
+                        placeholder="Enter your mobile number"
+                        className="field"
                     />
                 </div>
                 <div className="flex gap-3">
                     <button
                         type="button"
                         onClick={() => setOpen(false)}
-                        className="w-full rounded-lg border border-pink-300 px-4 py-3 text-pink-700"
+                        className="btn-ghost w-full"
                     >
                         Cancel
                     </button>
@@ -117,7 +117,7 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction }) => {
                             setOpen(false);
                             buyNowFunction();
                         }}
-                        className="w-full rounded-lg bg-pink-600 px-4 py-3 text-center text-gray-100"
+                        className="btn-gold w-full"
                     >
                         Buy now
                     </button>

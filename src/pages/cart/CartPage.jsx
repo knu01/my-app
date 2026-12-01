@@ -99,15 +99,15 @@ const CartPage = () => {
         <Layout>
             <div className="container mx-auto px-4 max-w-7xl lg:px-0">
                 <div className="mx-auto max-w-2xl py-8 lg:max-w-7xl">
-                    <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                    <h1 className="text-3xl font-bold tracking-tight text-ivory sm:text-4xl">
                         Shopping Cart
                     </h1>
                     <form className="mt-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12 xl:gap-x-16">
-                        <section aria-labelledby="cart-heading" className="rounded-lg bg-white lg:col-span-8">
+                        <section aria-labelledby="cart-heading" className="panel lg:col-span-8">
                             <h2 id="cart-heading" className="sr-only">
                                 Items in your shopping cart
                             </h2>
-                            <ul role="list" className="divide-y divide-gray-200">
+                            <ul role="list" className="divide-y divide-smoke px-4 sm:px-6">
                                 {cartItems.length > 0 ?
 
                                     <>
@@ -129,16 +129,16 @@ const CartPage = () => {
                                                                 <div>
                                                                     <div className="flex justify-between">
                                                                         <h3 className="text-sm">
-                                                                            <div className="font-semibold text-black">
+                                                                            <div className="font-semibold text-ivory">
                                                                                 {title}
                                                                             </div>
                                                                         </h3>
                                                                     </div>
                                                                     <div className="mt-1 flex text-sm">
-                                                                        <p className="text-sm text-gray-500">{category}</p>
+                                                                        <p className="text-sm text-stone">{category}</p>
                                                                     </div>
                                                                     <div className="mt-1 flex items-end">
-                                                                        <p className="text-sm font-medium text-gray-900">
+                                                                        <p className="price text-sm font-medium">
                                                                             ₹{price}
                                                                         </p>
                                                                     </div>
@@ -148,15 +148,17 @@ const CartPage = () => {
                                                     </li>
                                                     <div className="mb-2 flex">
                                                         <div className="min-w-24 flex">
-                                                            <button onClick={() => handleDecrement(id)} type="button" className="h-7 w-7" >
+                                                            <button onClick={() => handleDecrement(id)} type="button" aria-label={`Decrease ${title} quantity`} className="btn-ghost h-8 w-8 px-0 py-0">
                                                                 -
                                                             </button>
                                                             <input
                                                                 type="text"
-                                                                className="mx-1 h-7 w-9 rounded-md border text-center"
+                                                                aria-label={`${title} quantity`}
+                                                                readOnly
+                                                                className="mx-1 h-8 w-10 rounded-lg border border-smoke bg-ink text-center text-ivory"
                                                                 value={quantity}
                                                             />
-                                                            <button onClick={() => handleIncrement(id)} type="button" className="flex h-7 w-7 items-center justify-center">
+                                                            <button onClick={() => handleIncrement(id)} type="button" aria-label={`Increase ${title} quantity`} className="btn-ghost h-8 w-8 px-0 py-0">
                                                                 +
                                                             </button>
                                                         </div>
@@ -173,39 +175,39 @@ const CartPage = () => {
                                     </>
                                     :
 
-                                    <h1>Not Found</h1>}
+                                    <li className="py-12 text-center text-stone">Your cart is empty.</li>}
                             </ul>
                         </section>
                         {/* Order summary */}
                         <section
                             aria-labelledby="summary-heading"
-                            className="mt-16 rounded-md bg-white lg:col-span-4 lg:mt-0 lg:p-0"
+                            className="panel mt-8 lg:col-span-4 lg:mt-0"
                         >
                             <h2
                                 id="summary-heading"
-                                className=" border-b border-gray-200 px-4 py-3 text-lg font-medium text-gray-900 sm:p-4"
+                                className="border-b border-smoke px-4 py-3 text-lg font-medium text-ivory sm:p-4"
                             >
                                 Price Details
                             </h2>
                             <div>
                                 <dl className=" space-y-1 px-2 py-4">
                                     <div className="flex items-center justify-between">
-                                        <dt className="text-sm text-gray-800">Price ({cartItemTotal} item)</dt>
-                                        <dd className="text-sm font-medium text-gray-900">₹ {cartTotal}</dd>
+                                        <dt className="text-sm text-stone">Price ({cartItemTotal} item)</dt>
+                                        <dd className="text-sm font-medium text-ivory">₹ {cartTotal}</dd>
                                     </div>
                                     <div className="flex items-center justify-between py-4">
-                                        <dt className="flex text-sm text-gray-800">
+                                        <dt className="flex text-sm text-stone">
                                             <span>Delivery Charges</span>
                                         </dt>
-                                        <dd className="text-sm font-medium text-green-700">Free</dd>
+                                        <dd className="text-sm font-medium text-emerald-400">Free</dd>
                                     </div>
                                     <div className="flex items-center justify-between border-y border-dashed py-4 ">
-                                        <dt className="text-base font-medium text-gray-900">Total Amount</dt>
-                                        <dd className="text-base font-medium text-gray-900">₹ {cartTotal}</dd>
+                                        <dt className="text-base font-medium text-ivory">Total Amount</dt>
+                                        <dd className="text-base font-medium text-champagne">₹ {cartTotal}</dd>
                                     </div>
                                 </dl>
-                                <div className="px-2 pb-4 font-medium text-green-700">
-                                    <div className="flex gap-4 mb-6">
+                                <div className="px-4 pb-4">
+                                    <div className="mb-2 flex gap-4">
                                         {user
                                             ? <BuyNowModal
                                                 addressInfo={addressInfo}
